@@ -115,7 +115,7 @@ function countCharacterA(delimetere, str){
     return count;
 }
 
-console.log(countCharacterA('a','saurabh'))
+// console.log(countCharacterA('a','saurabh'))
 
 
 //Q.4 Count the frequency of every Character
@@ -134,4 +134,52 @@ function freequencyOfChar(str){
     }
 }
 
-freequencyOfChar('saurabh');
+// freequencyOfChar('saurabh');
+
+// Q.5 Remove Duplicate Character from String
+
+function removeDuplicateCharacter(str){
+    if(typeof str !='string'){
+        return 
+    }
+    if(str.length ==0 || str.length ==1){
+        return str;
+    }
+
+    const obj={};
+    for(let i=0; i<str.length; i++){
+        if(obj[str[i]]){
+            obj[str[i]]=obj[str[i]] +1;
+        }else{
+            obj[str[i]]= 1
+        }
+    }
+    let result=''
+    for(let i =0;i<str.length;i++){
+        if(obj[str[i]]){
+            result = result  + str[i];
+            obj[str[i]]=0;
+        }
+    }
+    return result;
+}
+// this can be done in Single loop too.
+console.log(removeDuplicateCharacter('saurabh'));
+
+function removeDuplicateCharacterUsingSet(str){
+
+    if(typeof str !='string'){
+        return 
+    }
+    if(str.length ==0 || str.length ==1){
+        return str;
+    }
+
+    const set = new Set(str);
+    console.log('Str--->',set)
+
+    return [...set].join("");
+
+}
+
+console.log(removeDuplicateCharacterUsingSet('testingg'))
