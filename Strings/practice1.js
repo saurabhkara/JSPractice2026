@@ -176,10 +176,45 @@ function removeDuplicateCharacterUsingSet(str){
     }
 
     const set = new Set(str);
-    console.log('Str--->',set)
-
     return [...set].join("");
 
 }
 
-console.log(removeDuplicateCharacterUsingSet('testingg'))
+// console.log(removeDuplicateCharacterUsingSet('testingg'))
+
+// Q.6 Check whether two strings are Anagram or not.
+
+function isAnagram(str1, str2){
+    if(typeof str1 !=='string' || typeof str2 !=='string'){
+        return
+    }
+
+    if(str1.length != str2.length ){
+        return false;
+    }
+    str1 = str1.toLowerCase();
+    str2 = str2.toLowerCase();
+    const obj = {};
+
+    for(let char of str1){
+        if(obj[char]){
+            obj[char]= obj[char]+1;
+        }else{
+            obj[char] =1;
+        }
+    }
+
+    for(let char of str2){
+        if(obj[char]){
+            obj[char] = obj[char] -1
+        }else{
+            return false
+        }
+
+    }
+
+
+    return true;
+}
+
+console.log(isAnagram('LISTEN', 'SILENT'))
