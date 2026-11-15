@@ -164,7 +164,7 @@ function removeDuplicateCharacter(str){
     return result;
 }
 // this can be done in Single loop too.
-console.log(removeDuplicateCharacter('saurabh'));
+// console.log(removeDuplicateCharacter('saurabh'));
 
 function removeDuplicateCharacterUsingSet(str){
 
@@ -217,4 +217,60 @@ function isAnagram(str1, str2){
     return true;
 }
 
-console.log(isAnagram('LISTEN', 'SILENT'))
+// console.log(isAnagram('LISTEN', 'SILENT'))
+
+
+// Q.7 How to Capitalize the first letter of Word
+
+function capitalizeFirstWord(str){
+    if( typeof str !=='string' || !str){
+        return
+    }
+
+    const firstChar = str[0].toUpperCase();
+    return firstChar + str.substring(1)
+}
+
+console.log(capitalizeFirstWord('saurabh'))
+
+// Q.8 Capitalize fist character of every Word in the Sentence
+
+function capitalizeFirstWordOfSentence(sentence){
+    if(typeof sentence !='string' || !sentence){
+        return ''
+    }
+    const arr = sentence.split(' ');
+    let result =''
+    for(let word of arr){
+        result = result + word[0].toUpperCase() + word.slice(1) + " "
+    }
+    return result;
+}
+
+// console.log(capitalizeFirstWordOfSentence('Saurabh, yes you can do it'))
+
+// Q.9 Find the first non-repeating character in string
+
+
+function nonRepeatingFirstCharacterUsingObject(str){
+    if(typeof str!= 'string' || !str){
+        return -1;
+    }
+
+    const obj={};
+
+    for(let char of str){
+        obj[char]=(obj[char] || 0) +1;
+    }
+
+    for(let char of str){
+        if(obj[char]==1){
+            return char
+        }
+    }
+
+    return -1
+}
+
+// console.log(nonRepeatingFirstCharacterUsingObject('saurabhusb'))
+
