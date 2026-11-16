@@ -274,3 +274,35 @@ function nonRepeatingFirstCharacterUsingObject(str){
 
 // console.log(nonRepeatingFirstCharacterUsingObject('saurabhusb'))
 
+//Q.10 How do you check string contains only digits ?
+
+function isStringContainsNumber(str){
+    if(typeof str !=='string' || !str){
+        return 
+    }
+   
+    for( let char of str){
+        if(char<'0' || char>'9'){
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// console.log(isStringContainsNumber('9876544'))
+// console.log(isStringContainsNumber('A78773'))
+// console.log(isStringContainsNumber('(&^^^5673'))
+
+
+function isStringContainsNumberUsingRegex(str){
+    if(typeof str !=='string' || !str){
+        return 
+    }
+
+    return /^[0-9]+$/.test(str)
+}
+
+// console.log(isStringContainsNumberUsingRegex('5673678'))
+// console.log(isStringContainsNumberUsingRegex('56736UUUYY'))
+// console.log(isStringContainsNumberUsingRegex('(*&^%$'))
