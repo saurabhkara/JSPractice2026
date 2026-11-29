@@ -306,3 +306,16 @@ function isStringContainsNumberUsingRegex(str){
 // console.log(isStringContainsNumberUsingRegex('5673678'))
 // console.log(isStringContainsNumberUsingRegex('56736UUUYY'))
 // console.log(isStringContainsNumberUsingRegex('(*&^%$'))
+
+//Q.11 Count Words in sentence 
+
+function countWordsInSentence(sentence){
+    if(sentence==""  || typeof sentence !=='string' || !sentence){
+        return 
+    }
+
+    const arr = sentence.trim().split(/\s+/);
+    return arr.length
+}
+
+console.log(countWordsInSentence("My Name is  Saurabh"));
