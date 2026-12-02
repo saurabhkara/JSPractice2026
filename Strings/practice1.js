@@ -319,3 +319,22 @@ function countWordsInSentence(sentence){
 }
 
 console.log(countWordsInSentence("My Name is  Saurabh"));
+
+//Q.12 Find longest word in the sentence
+
+function longestWord(sentence){
+    if(sentence=="" || typeof sentence !=='string' || !sentence){
+        return 
+    }
+
+    const arr = sentence.split(" ");
+    let longest="";
+    for(let word of arr){
+        if(longest.length <=word.length){
+            longest =word;
+        }
+    }
+    return longest;
+}
+
+console.log(longestWord('I love Javascript Programming'))
