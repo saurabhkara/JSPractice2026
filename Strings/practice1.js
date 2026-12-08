@@ -337,4 +337,25 @@ function longestWord(sentence){
     return longest;
 }
 
-console.log(longestWord('I love Javascript Programming'))
+// console.log(longestWord('I love Javascript Programming'))
+
+// Q.13 How do you find all occurrences of a substring in a string in JavaScript? (Including Overlapping occurance)
+
+function allOccuranceUsingIndexMethod(sentence, sub){
+    if(typeof sentence !='string' || typeof sub !='string'  || !sentence || !sub){
+        return []
+    }
+
+    const indexes =[];
+    let index=0;
+
+    while((index=sentence.indexOf(sub,index))!=-1){
+        console.log("56789==",index)
+        indexes.push(index);
+        index++
+    }
+
+    return indexes;
+}
+
+console.log(allOccuranceUsingIndexMethod('hello hello','hello'))
